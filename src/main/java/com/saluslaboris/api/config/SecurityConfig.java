@@ -46,6 +46,7 @@ public class SecurityConfig {
             .exceptionHandling(c -> c.authenticationEntryPoint(handler).accessDeniedHandler(handler))
             .authorizeHttpRequests(c -> c
                 .requestMatchers(HttpMethod.POST, "/api/v1/auth/login").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/v1/campanas/consulta-trabajador").permitAll()
                 .requestMatchers("/error").permitAll()
                 .requestMatchers("/api/v1/**").authenticated()
                 .anyRequest().denyAll())

@@ -16,13 +16,13 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/v1/personas")
 @RequiredArgsConstructor
 @Validated
-@PreAuthorize("hasAuthority('PAGE:/personas')")
+@PreAuthorize("hasAnyAuthority('PAGE:/personas', 'PAGE:/trabajadores', 'ROLE_ADMIN', 'ROLE_RECEPCION', 'ROLE_MEDICO')")
 public class PersonaController {
 
     private final PersonaService personas;
     @GetMapping
     public PageResponse<PersonaDtos.Response> listar(@RequestParam(defaultValue = "0") @Min(0) int page,
-                                               @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
+                                               @RequestParam(defaultValue = "20") @Min(1) @Max(500) int size) {
         return personas.listar(page, size);
     }
     @GetMapping("/{id}")

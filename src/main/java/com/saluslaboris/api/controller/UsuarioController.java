@@ -16,13 +16,13 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/v1/usuarios")
 @RequiredArgsConstructor
 @Validated
-@PreAuthorize("hasRole('ADMINISTRADOR') and hasAuthority('PAGE:/usuarios')")
+@PreAuthorize("hasAnyRole('ADMIN', 'ADMINISTRADOR') or hasAuthority('PAGE:/usuarios')")
 public class UsuarioController {
 
     private final UsuarioService usuarios;
     @GetMapping
     public PageResponse<UsuarioDtos.Response> listar(@RequestParam(defaultValue = "0") @Min(0) int page,
-                                                  @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
+                                                  @RequestParam(defaultValue = "20") @Min(1) @Max(500) int size) {
         return usuarios.listar(page, size);
     }
     @GetMapping("/{id}")

@@ -11,6 +11,14 @@ public class BusinessException extends RuntimeException {
         super(message);
         this.status = status;
     }
+    public BusinessException(String message, HttpStatus status) {
+        super(message);
+        this.status = status;
+    }
+    public BusinessException(String message) {
+        super(message);
+        this.status = HttpStatus.BAD_REQUEST;
+    }
     public static BusinessException missing(String recurso) {
         return new BusinessException(HttpStatus.NOT_FOUND, recurso + " no encontrado");
     }

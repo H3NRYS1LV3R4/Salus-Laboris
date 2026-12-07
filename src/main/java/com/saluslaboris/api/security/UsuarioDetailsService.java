@@ -28,7 +28,13 @@ public class UsuarioDetailsService implements UserDetailsService {
     }
     private UserPrincipal principal(Usuario u) {
         var authorities = new ArrayList<SimpleGrantedAuthority>();
-        authorities.add(new SimpleGrantedAuthority("ROLE_" + u.getRol().getNombre()));
+        String rolNombre = u.getRol().getNombre().toUpperCase();
+        authorities.add(new SimpleGrantedAuthority("ROLE_" + rolNombre));
+        if ("ADMIN".equals(rolNombre)) {
+            authorities.add(new SimpleGrantedAuthority("ROLE_ADMINISTRADOR"));
+        } else if ("ADMINISTRADOR".equals(rolNombre)) {
+            authorities.add(new SimpleGrantedAuthority("ROLE_ADMIN"));
+        }
         accesos.findPaginasActivas(u.getRol().getId()).forEach(p ->
             authorities.add(new SimpleGrantedAuthority("PAGE:" + p.getRuta())));
         return new UserPrincipal(u.getId(), u.getPersona().getId(), u.getRol().getId(),
